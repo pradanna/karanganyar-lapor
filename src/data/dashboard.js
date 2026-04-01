@@ -9,12 +9,20 @@ export const stats = [
     color: "blue",
   },
   {
-    title: "Belum Diproses",
+    title: "Baru",
     value: "45",
     trend: "+5",
     trendUp: false, // merah karena keluhan numpuk itu buruk
     icon: "Clock",
     color: "orange",
+  },
+  {
+    title: "Dikirim ke OPD",
+    value: "15",
+    trend: "+2",
+    trendUp: true,
+    icon: "Send",
+    color: "indigo",
   },
   {
     title: "Sedang Dikerjakan",

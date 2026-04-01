@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Table from "../../components/Table";
-import { ticketsData } from "../../data/tickets";
+import { notif } from "../../data/notifikasi"; // Ganti sumber data
+import { stats } from "../../data/dashboard";
+import StatsCard from "../../components/StatsCard";
+import DispositionForm from "../../components/DispositionForm"; // Import komponen baru
 import {
   Search,
   Filter,
@@ -8,11 +11,11 @@ import {
   Instagram,
   Facebook,
   Globe,
-  Link2,
-  GitMerge,
   X,
   MapPin,
   BrainCircuit,
+  GitMerge,
+  Layers,
 } from "lucide-react";
 import { useLocation } from "react-router-dom";
 
@@ -25,63 +28,149 @@ const TicketsPage = ({ setTitle, setDesc }) => {
       "Kelola laporan masyarakat, filter berdasarkan sumber, dan disposisi.",
     );
   }, [setTitle, setDesc]);
+
   // State Filter
   const initialStatus = location.state?.autoFilterStatus || "";
-  const initialCategory = location.state?.autoFilterCategory || "";
   const initialSource = location.state?.autoFilterSource || "";
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState(initialStatus);
-  const [filterCategory, setFilterCategory] = useState(initialCategory);
   const [filterSource, setFilterSource] = useState(initialSource);
 
   // State Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6; // Sesuai gambar (6 baris)
 
-  //   DETAIL
+  // State Detail Modal
   const [selectedTicket, setSelectedTicket] = useState(null);
+  // State untuk Modal Keluhan Serupa
+  const [similarTicketModal, setSimilarTicketModal] = useState(null);
+  // State untuk Modal Disposisi
+  const [isDispositionOpen, setIsDispositionOpen] = useState(false);
+  // State untuk menyimpan cluster yang akan dibuatkan tiket
+  const [clusterToTicket, setClusterToTicket] = useState(null);
 
-  // Logic Filtering
-  const filteredData = ticketsData.filter((ticket) => {
-    const matchSearch =
-      ticket.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      ticket.location.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchSource = filterSource ? ticket.source === filterSource : true;
-    const matchCategory = filterCategory
-      ? ticket.category === filterCategory
-      : true;
-    const matchStatus = filterStatus ? ticket.status === filterStatus : true;
+  // Helper untuk format waktu
+  const formatTimestamp = (isoString) => {
+    if (!isoString) return "";
+    const date = new Date(isoString);
+    const now = new Date();
+    const seconds = Math.round((now - date) / 1000);
+    const minutes = Math.round(seconds / 60);
+    const hours = Math.round(minutes / 60);
+    const days = Math.round(hours / 24);
 
-    return matchSearch && matchSource && matchCategory && matchStatus;
-  });
+    if (seconds < 60) return "Baru saja";
+    if (minutes < 60) return `${minutes} menit lalu`;
+    if (hours < 24) return `${hours} jam lalu`;
+    if (days === 1) return "Kemarin";
+    if (days < 7) return `${days} hari lalu`;
 
-  // --- UPDATE BAGIAN 2: LOGIC MERGING ---
-  const handleMerge = (ticketId, parentId) => {
+    return date.toLocaleDateString("id-ID");
+  };
+
+  // --- State untuk data keluhan agar bisa diupdate ---
+  const [complaints, setComplaints] = useState(
+    notif.filter((item) => item.category === "Keluhan"),
+  );
+
+  // --- LOGIC UNTUK KELUHAN SERUPA ---
+  const handleOpenSimilar = (ticket) => {
+    if (!ticket.aiAnalysisResult?.suggestedTitle) return;
+
+    // Cari semua keluhan dengan judul AI yang sama
+    const group = complaints.filter(
+      (item) =>
+        item.aiAnalysisResult?.suggestedTitle ===
+        ticket.aiAnalysisResult.suggestedTitle,
+    );
+
+    // Cari master tiket (yang sudah punya ticketId)
+    const masterTicket = group.find((item) => item.ticketId);
+
+    setSimilarTicketModal({ group, masterTicket });
+  };
+
+  const handleMerge = (targetTicket, sourceTicketId) => {
     if (
       window.confirm(
-        `Gabungkan laporan ini ke Tiket Berjalan ${parentId}? Status akan otomatis mengikuti induknya.`,
+        `Gabungkan laporan #${targetTicket.id} ke tiket ${sourceTicketId}? Status akan diubah menjadi 'Sedang dikerjakan'.`,
       )
     ) {
-      // Update data: Status jadi 'Process' & Hapus similarTo
-      const updatedData = data.map((item) => {
-        if (item.id === ticketId) {
+      const updatedComplaints = complaints.map((c) => {
+        if (c.id === targetTicket.id) {
           return {
-            ...item,
-            status: "Process", // Langsung jadi Process
-            similarTo: null, // Hilangkan badge kuning
-            mergedNote: `Digabung ke ${parentId}`, // Tambah catatan
+            ...c,
+            ticketId: sourceTicketId,
+            status: "Sedang dikerjakan", // Otomatis update status
           };
         }
-        return item;
+        return c;
       });
-
-      setData(updatedData);
-      alert(
-        "Berhasil digabungkan! User otomatis mendapat notifikasi 'Sedang Dikerjakan'.",
-      );
+      setComplaints(updatedComplaints);
+      alert(`Laporan #${targetTicket.id} berhasil digabungkan!`);
+      setSimilarTicketModal(null); // Tutup modal
     }
   };
+
+  const handleOpenDisposition = (group) => {
+    setClusterToTicket(group); // Simpan grup keluhan
+    setIsDispositionOpen(true); // Buka modal disposisi
+    setSimilarTicketModal(null); // Tutup modal keluhan serupa
+  };
+
+  const handleDispositionSubmit = (formData) => {
+    // 1. Generate ID Tiket baru
+    const newTicketId = `MST-${new Date().getTime().toString().slice(-6)}`;
+
+    // 2. Dapatkan semua ID dari cluster yang akan digabung
+    const idsToUpdate = clusterToTicket.map((item) => item.id);
+
+    // 3. Update state 'complaints'
+    const updatedComplaints = complaints.map((c) => {
+      if (idsToUpdate.includes(c.id)) {
+        return {
+          ...c,
+          ticketId: newTicketId,
+          status: "Dikirim ke OPD", // Status awal setelah disposisi
+        };
+      }
+      return c;
+    });
+
+    setComplaints(updatedComplaints);
+
+    // 4. Tutup modal dan reset state
+    setIsDispositionOpen(false);
+    setClusterToTicket(null);
+
+    // 5. Beri notifikasi
+    alert(
+      `Tiket ${newTicketId} berhasil dibuat dan dikirim ke ${formData.opd}.`,
+    );
+  };
+
+  // Hitung jumlah untuk setiap status untuk ditampilkan di StatsCard
+  const statusCounts = {
+    total: complaints.length,
+    baru: complaints.filter((item) => item.status === "Baru").length,
+    dikirim: complaints.filter((item) => item.status === "Dikirim ke OPD")
+      .length,
+    dikerjakan: complaints.filter((item) => item.status === "Sedang dikerjakan")
+      .length,
+    selesai: complaints.filter((item) => item.status === "Selesai").length,
+  };
+
+  // Logic Filtering
+  const filteredData = complaints.filter((ticket) => {
+    const matchSearch =
+      ticket.messageContent.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      ticket.senderName.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchSource = filterSource ? ticket.source === filterSource : true;
+    const matchStatus = filterStatus ? ticket.status === filterStatus : true;
+
+    return matchSearch && matchSource && matchStatus;
+  });
 
   // Logic Pagination
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
@@ -132,73 +221,54 @@ const TicketsPage = ({ setTitle, setDesc }) => {
       },
     },
     {
+      header: "ID Tiket",
+      accessor: "ticketId",
+      render: (row) => (
+        <span className="font-mono font-bold text-slate-600 text-xs bg-slate-100 px-2 py-1 rounded border border-slate-200">
+          {
+            // Jika tidak ada ticketId, gunakan ID pesan sebagai fallback
+            row.ticketId || `MSG-${row.id}`
+          }
+        </span>
+      ),
+    },
+    {
       header: "Ringkasan Keluhan",
-      accessor: "content",
+      accessor: "messageContent",
       render: (row) => {
-        const title = row.content.split(" ").slice(0, 5).join(" ") + "...";
+        const title =
+          row.messageContent.split(" ").slice(0, 5).join(" ") + "...";
+
         return (
           <div className="max-w-md">
             <h4 className="font-bold text-slate-800 text-sm mb-1">{title}</h4>
             <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
-              {row.content}
+              {row.messageContent}
             </p>
-
-            {/* --- UPDATE BAGIAN 3A: BADGE SIMILARITY --- */}
-            {row.similarTo && (
-              <div className="mt-2 bg-yellow-50 border border-yellow-200 p-2 rounded-lg flex items-start gap-2 animate-pulse">
-                <Link2 size={16} className="text-yellow-600 mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs text-yellow-800 font-bold">
-                    Mirip dengan {row.similarTo.id}
-                  </p>
-                  <p className="text-[10px] text-yellow-700">
-                    "{row.similarTo.topic}" sedang dikerjakan.
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* Catatan jika sudah di-merge */}
-            {row.mergedNote && (
-              <span className="mt-1 text-xs text-blue-600 font-bold flex items-center gap-1">
-                <GitMerge size={12} /> {row.mergedNote}
-              </span>
-            )}
           </div>
         );
       },
-    },
-    {
-      header: "Kategori",
-      accessor: "category",
-      render: (row) => (
-        <span className="px-3 py-1 rounded-full text-xs font-semibold border border-slate-200 text-slate-600 bg-white">
-          {row.category}
-        </span>
-      ),
-    },
-    {
-      header: "Lokasi",
-      accessor: "location",
-      render: (row) => (
-        <span className="text-sm font-medium text-slate-600">
-          {row.location}
-        </span>
-      ),
     },
     {
       header: "Status",
       accessor: "status",
       render: (row) => {
         const statusMap = {
-          Pending: { label: "Baru", style: "bg-orange-100 text-orange-700" },
-          Process: {
-            label: "Dalam Proses",
+          Baru: { label: "Baru", style: "bg-orange-100 text-orange-700" },
+          "Dikirim ke OPD": {
+            label: "Dikirim ke OPD",
+            style: "bg-indigo-100 text-indigo-700",
+          },
+          "Sedang dikerjakan": {
+            label: "Sedang Dikerjakan",
             style: "bg-blue-100 text-blue-700",
           },
-          Done: { label: "Selesai", style: "bg-emerald-100 text-emerald-700" },
+          Selesai: {
+            label: "Selesai",
+            style: "bg-emerald-100 text-emerald-700",
+          },
         };
-        const status = statusMap[row.status] || statusMap.Pending;
+        const status = statusMap[row.status] || statusMap.Baru;
         return (
           <span
             className={`px-3 py-1 rounded text-xs font-bold ${status.style}`}
@@ -210,45 +280,41 @@ const TicketsPage = ({ setTitle, setDesc }) => {
     },
     {
       header: "Waktu",
-      accessor: "date",
+      accessor: "timestamp",
       render: (row) => (
-        <span className="text-xs text-slate-500 font-medium">{row.date}</span>
+        <span className="text-xs text-slate-500 font-medium whitespace-nowrap">
+          {formatTimestamp(row.timestamp)}
+        </span>
       ),
     },
     {
       header: "Aksi",
       accessor: "id",
-      // --- UPDATE BAGIAN 3B: TOMBOL GABUNG ---
       render: (row) => {
-        // Jika ada saran merge, tampilkan tombol GABUNG
-        if (row.similarTo) {
-          return (
-            <div className="flex gap-3">
+        // Cek apakah ada keluhan serupa untuk menampilkan tombol secara kondisional
+        const similarCount = complaints.filter(
+          (item) =>
+            item.aiAnalysisResult?.suggestedTitle ===
+              row.aiAnalysisResult?.suggestedTitle && item.id !== row.id,
+        ).length;
+        return (
+          <div className="flex items-center gap-2">
+            {similarCount > 0 && (
               <button
-                onClick={() => handleMerge(row.id, row.similarTo.id)}
-                className="flex items-center gap-1 bg-yellow-100 text-yellow-800 border border-yellow-200 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-yellow-200 transition shadow-sm"
+                onClick={() => handleOpenSimilar(row)}
+                title="Lihat Keluhan yang Sama"
+                className="border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold px-3 py-2 rounded-lg transition shadow-sm"
               >
                 <GitMerge size={14} />
-                Gabung
               </button>
-
-              <button
-                onClick={() => setSelectedTicket(row)}
-                className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg transition shadow-sm"
-              >
-                Lihat Detail
-              </button>
-            </div>
-          );
-        }
-
-        return (
-          <button
-            onClick={() => setSelectedTicket(row)}
-            className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg transition shadow-sm"
-          >
-            Lihat Detail
-          </button>
+            )}
+            <button
+              onClick={() => setSelectedTicket(row)}
+              className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2 rounded-lg transition shadow-sm"
+            >
+              Lihat Detail
+            </button>
+          </div>
         );
       },
     },
@@ -256,6 +322,42 @@ const TicketsPage = ({ setTitle, setDesc }) => {
 
   return (
     <div className="p-8 bg-slate-50 min-h-screen">
+      {/* 1. KARTU STATISTIK (Filter Cepat) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+        {stats.map((item, index) => {
+          // Mapping status untuk filter saat diklik
+          let statusValue = "";
+          const t = item.title.toLowerCase();
+          let dynamicValue = item.value;
+
+          if (t.includes("total")) {
+            dynamicValue = statusCounts.total;
+          } else if (t.includes("baru")) {
+            statusValue = "Baru";
+            dynamicValue = statusCounts.baru;
+          } else if (t.includes("dikirim")) {
+            statusValue = "Dikirim ke OPD";
+            dynamicValue = statusCounts.dikirim;
+          } else if (t.includes("sedang")) {
+            statusValue = "Sedang dikerjakan";
+            dynamicValue = statusCounts.dikerjakan;
+          } else if (t.includes("selesai")) {
+            statusValue = "Selesai";
+            dynamicValue = statusCounts.selesai;
+          }
+
+          return (
+            <div
+              key={index}
+              onClick={() => setFilterStatus(statusValue)}
+              className="cursor-pointer transition-transform hover:scale-[1.02]"
+            >
+              <StatsCard {...item} value={dynamicValue.toString()} />
+            </div>
+          );
+        })}
+      </div>
+
       {/* FILTER SECTION (Style Baru) */}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mb-6">
         {/* Baris 1: Search Bar Full Width */}
@@ -266,7 +368,7 @@ const TicketsPage = ({ setTitle, setDesc }) => {
           />
           <input
             type="text"
-            placeholder="Cari keluhan..."
+            placeholder="Cari isi keluhan atau nama pengirim..."
             className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-slate-200 focus:outline-none transition text-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -293,26 +395,14 @@ const TicketsPage = ({ setTitle, setDesc }) => {
 
           <select
             className="bg-slate-50 border border-slate-200 text-slate-600 text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-slate-400 cursor-pointer hover:bg-slate-100 transition"
-            value={filterCategory}
-            onChange={(e) => setFilterCategory(e.target.value)}
-          >
-            <option value="">Semua Kategori</option>
-            <option value="Infrastruktur">Infrastruktur</option>
-            <option value="Lingkungan">Lingkungan</option>
-            <option value="Kesehatan">Kesehatan</option>
-            <option value="Administrasi">Administrasi</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
-
-          <select
-            className="bg-slate-50 border border-slate-200 text-slate-600 text-sm rounded-lg px-4 py-2 focus:outline-none focus:border-slate-400 cursor-pointer hover:bg-slate-100 transition"
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
           >
             <option value="">Semua Status</option>
-            <option value="Pending">Baru</option>
-            <option value="Process">Dalam Proses</option>
-            <option value="Done">Selesai</option>
+            <option value="Baru">Baru</option>
+            <option value="Dikirim ke OPD">Dikirim ke OPD</option>
+            <option value="Sedang dikerjakan">Sedang Dikerjakan</option>
+            <option value="Selesai">Selesai</option>
           </select>
         </div>
       </div>
@@ -329,6 +419,126 @@ const TicketsPage = ({ setTitle, setDesc }) => {
         onPageChange={setCurrentPage}
       />
 
+      {/* --- MODAL FORM DISPOSISI --- */}
+      {isDispositionOpen && clusterToTicket && (
+        <DispositionForm
+          isOpen={isDispositionOpen}
+          onClose={() => setIsDispositionOpen(false)}
+          onSubmit={handleDispositionSubmit}
+          issueTopic={
+            clusterToTicket[0].aiAnalysisResult?.suggestedTitle ||
+            "Keluhan Gabungan"
+          }
+          issueLocation={clusterToTicket[0].aiAnalysisResult?.detectedLocation}
+          reportCount={clusterToTicket.length}
+        />
+      )}
+
+      {/* --- MODAL KELUHAN SERUPA --- */}
+      {similarTicketModal && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+            {/* Header */}
+            <div className="p-6 border-b flex justify-between items-start bg-slate-50">
+              <div>
+                <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                  <GitMerge size={18} className="text-blue-600" />
+                  Keluhan Serupa Ditemukan
+                </h3>
+                <p className="text-sm text-slate-500 mt-1">
+                  Topik: "
+                  {similarTicketModal.group[0].aiAnalysisResult?.suggestedTitle}
+                  "
+                </p>
+              </div>
+              <button
+                onClick={() => setSimilarTicketModal(null)}
+                className="p-2 hover:bg-slate-200 rounded-full transition"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Body (List Keluhan) */}
+            <div className="p-6 overflow-y-auto space-y-3">
+              {similarTicketModal.group.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-4 rounded-xl border flex items-start gap-4 transition-all bg-white hover:border-slate-300"
+                >
+                  <div className="flex-1">
+                    <div className="flex justify-between items-center mb-2">
+                      <p className="text-sm font-bold text-slate-800">
+                        {item.senderName}
+                      </p>
+                      <span className="text-xs text-slate-400">
+                        {formatTimestamp(item.timestamp)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 italic mb-3">
+                      "{item.messageContent}"
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`font-mono font-bold text-xs px-2 py-1 rounded border ${
+                          item.ticketId
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : "bg-slate-100 text-slate-500 border-slate-200"
+                        }`}
+                      >
+                        {item.ticketId || `MSG-${item.id}`}
+                      </span>
+
+                      {/* Tombol Gabung, muncul jika item ini belum punya tiket & ada master tiket */}
+                      {!item.ticketId && similarTicketModal.masterTicket && (
+                        <button
+                          onClick={() =>
+                            handleMerge(
+                              item,
+                              similarTicketModal.masterTicket.ticketId,
+                            )
+                          }
+                          className="flex items-center gap-1.5 text-xs font-bold text-white bg-blue-600 px-3 py-1.5 rounded-lg hover:bg-blue-700 transition"
+                        >
+                          <Layers size={12} />
+                          Gabung ke {similarTicketModal.masterTicket.ticketId}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 bg-slate-50 border-t flex justify-between items-center">
+              <p className="text-xs text-slate-500">
+                Total {similarTicketModal.group.length} keluhan serupa.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setSimilarTicketModal(null)}
+                  className="px-4 py-2 text-sm font-bold text-slate-600 bg-slate-200 hover:bg-slate-300 rounded-lg transition"
+                >
+                  Tutup
+                </button>
+                {/* Tombol Buat Tiket, hanya muncul jika belum ada master tiket */}
+                {!similarTicketModal.masterTicket && (
+                  <button
+                    onClick={() =>
+                      handleOpenDisposition(similarTicketModal.group)
+                    }
+                    className="px-4 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition"
+                  >
+                    Buat Tiket Gabungan
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {selectedTicket && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
           <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
@@ -336,10 +546,11 @@ const TicketsPage = ({ setTitle, setDesc }) => {
             <div className="p-6 border-b flex justify-between items-center bg-slate-50">
               <div>
                 <h3 className="text-lg font-bold text-slate-800">
-                  Detail Laporan {selectedTicket.id}
+                  Detail Laporan #{selectedTicket.id}
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Diterima pada {selectedTicket.date}
+                  Diterima pada {formatTimestamp(selectedTicket.timestamp)} dari{" "}
+                  {selectedTicket.senderName}
                 </p>
               </div>
               <button
@@ -357,7 +568,7 @@ const TicketsPage = ({ setTitle, setDesc }) => {
                   Isi Keluhan
                 </label>
                 <p className="text-slate-800 mt-1 leading-relaxed font-medium">
-                  "{selectedTicket.content}"
+                  "{selectedTicket.messageContent}"
                 </p>
               </div>
 

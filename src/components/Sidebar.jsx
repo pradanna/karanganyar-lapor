@@ -8,6 +8,7 @@ import {
   Settings,
   LogOut,
   SheetIcon,
+  Mail,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,6 +18,7 @@ const Sidebar = () => {
   // 3. Tambahkan properti 'path' untuk setiap menu
   const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard Utama", path: "/admin" },
+    { icon: Mail, label: "Kotak Masuk", path: "/admin/inbox" },
     {
       icon: MessageSquareWarning,
       label: "Keluhan Masuk",

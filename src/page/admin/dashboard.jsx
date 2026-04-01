@@ -51,13 +51,19 @@ const Dashboard = ({ setTitle, setDesc }) => {
   return (
     <div className="p-8">
       {/* 1. Area Kartu Statistik */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
         {stats.map((item, index) => {
           // Tentukan status filter berdasarkan judul kartu
           let filterStatus = "";
-          if (item.title.toLowerCase().includes("belum"))
+          if (
+            item.title.toLowerCase().includes("baru") ||
+            item.title.toLowerCase().includes("belum")
+          )
             filterStatus = "Pending";
-          if (item.title.toLowerCase().includes("sedang"))
+          if (
+            item.title.toLowerCase().includes("sedang") ||
+            item.title.toLowerCase().includes("dikirim")
+          )
             filterStatus = "Process";
           if (item.title.toLowerCase().includes("selesai"))
             filterStatus = "Done";

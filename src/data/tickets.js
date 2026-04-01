@@ -1,101 +1,96 @@
 export const ticketsData = [
   {
-    id: "TCK-001",
-    source: "WhatsApp",
-    content:
-      "Lapor pak, jalan di depan pasar Tawangmangu longsor sedikit, bahaya buat motor.",
-    category: "Infrastruktur",
-    location: "Kec. Tawangmangu",
+    ticketId: "MST-2026-005",
+    title: "Pemasangan Baru PJU Ruas Pundak Jati - Perum Rania 3",
+    description:
+      "Permohonan warga terkait ketiadaan lampu penerangan jalan di sepanjang jalan kabupaten mulai dari pertigaan Pundak Jati ke barat hingga Perum Rania 3. Kondisi saat ini gelap total dan rawan kriminalitas.",
+    location: "Pundak Jati (Arah Perum Rania 3), Kec. Karanganyar",
+    coordinate: {
+      lat: -7.5956,
+      lng: 110.9512,
+    },
+    priority: "Urgent",
+    assignedTo: "Dinas Perhubungan",
     status: "Pending",
-    date: "2026-02-01 08:00",
-    similarTo: { id: "CLUSTER-001", topic: "Longsor Jalur Tawangmangu" },
+    createdAt: "2026-02-11T07:45:00Z",
+    updatedAt: "2026-02-11T07:45:00Z",
+    reporterCount: 1,
+    evidenceBefore: null,
+    tags: ["PJU", "Keamanan", "Penerangan"],
   },
   {
-    id: "TCK-002",
-    source: "Instagram",
-    content:
-      "Min, tolong tertibkan pengamen di lampu merah Papahan, maksa minta uang.",
-    category: "Ketertiban",
-    location: "Kec. Tasikmadu",
-    status: "Process",
-    date: "2026-02-01 09:30",
-    similarTo: null,
+    ticketId: "TCK-WEB-089",
+    title: "Error Server pada Website Perizinan",
+    description:
+      "Pengguna melaporkan '500 Internal Server Error' saat mencoba mengakses menu perizinan di website resmi. Hal ini menghambat proses pengajuan izin secara online.",
+    location: "Online (Website Pemkab)",
+    coordinate: null,
+    priority: "Medium",
+    assignedTo: "Diskominfo",
+    status: "Selesai",
+    createdAt: "2026-02-09T16:20:00Z",
+    updatedAt: "2026-02-10T10:00:00Z",
+    reporterCount: 1,
+    evidenceBefore: null,
+    tags: ["Website", "Error", "IT", "Perizinan"],
   },
   {
-    id: "TCK-003",
-    source: "Website",
-    content: "Permohonan KTP saya sudah 2 minggu belum jadi, bagaimana ini?",
-    category: "Administrasi",
-    location: "Kec. Karanganyar",
-    status: "Done",
-    date: "2026-01-30 14:00",
-    similarTo: null,
-  },
-  {
-    id: "TCK-004",
-    source: "Facebook",
-    content:
-      "Sampah di sungai jembatan jurug bau sekali, tolong dibersihkan min.",
-    category: "Lingkungan",
-    location: "Kec. Jaten",
+    ticketId: "MST-2026-006",
+    title: "Penumpukan Sampah di Bejen",
+    description:
+      "Laporan dari warga Siti Zulaikha via WhatsApp mengenai sampah yang tidak diangkut selama 3 hari di area Bejen, Karanganyar Kota. Menimbulkan bau tidak sedap.",
+    location: "Bejen, Kec. Karanganyar",
+    coordinate: {
+      lat: -7.6011,
+      lng: 110.9555,
+    },
+    priority: "Medium",
+    assignedTo: "Dinas Lingkungan Hidup",
     status: "Pending",
-    date: "2026-01-31 10:00",
-    similarTo: null,
+    createdAt: "2026-02-10T11:00:00Z",
+    updatedAt: "2026-02-10T11:00:00Z",
+    reporterCount: 1,
+    evidenceBefore:
+      "https://images.unsplash.com/photo-1530587191325-3db32d826c18?q=80&w=300&auto=format",
+    tags: ["Sampah", "Kebersihan", "DLH"],
   },
   {
-    id: "TCK-005",
-    source: "WhatsApp",
-    content:
-      "Lampu PJU di jalan lawu mati total dari perempatan papahan sampai depan rsud.",
-    category: "Infrastruktur",
-    location: "Kec. Karanganyar",
+    ticketId: "MST-2026-007",
+    title: "Jalan Berlubang di Tasikmadu",
+    description:
+      "Banyak laporan masuk mengenai kerusakan jalan dan lubang yang dalam di area Tasikmadu setelah hujan deras. Berpotensi menyebabkan kecelakaan.",
+    location: "Jl. Raya Papahan, Kec. Tasikmadu",
+    coordinate: {
+      lat: -7.5733,
+      lng: 110.8988,
+    },
+    priority: "High",
+    assignedTo: "Dinas PUPR",
     status: "Process",
-    date: "2026-01-28 19:00",
-    similarTo: { id: "CLUSTER-005", topic: "Perbaikan PJU Jl. Lawu" },
+    createdAt: "2026-02-09T08:00:00Z",
+    updatedAt: "2026-02-10T14:00:00Z",
+    reporterCount: 5,
+    evidenceBefore:
+      "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=300&auto=format",
+    tags: ["Infrastruktur", "Jalan Rusak", "PUPR"],
   },
-  // Data Tambahan Otomatis (Variatif)
-  ...Array.from({ length: 25 }).map((_, i) => {
-    const categories = [
-      "Infrastruktur",
-      "Lingkungan",
-      "Ketertiban",
-      "Administrasi",
-      "Kesehatan",
-    ];
-    const locations = [
-      "Kec. Karangpandan",
-      "Kec. Ngargoyoso",
-      "Kec. Jumantono",
-      "Kec. Matesih",
-      "Kec. Kebakkramat",
-      "Kec. Colomadu",
-    ];
-    const sources = ["WhatsApp", "Instagram", "Facebook", "Website"];
-    const problems = [
-      "Jalan berlubang cukup dalam di dekat balai desa.",
-      "Penumpukan sampah liar di pinggir jalan raya.",
-      "Air PDAM mati sudah dari pagi tadi mohon dicek.",
-      "Banyak pedagang kaki lima memakai trotoar untuk berjualan.",
-      "Antrian puskesmas sangat lama dan tidak tertata.",
-      "Mohon perbaikan saluran drainase yang mampet saat hujan.",
-    ];
-
-    const cat = categories[i % categories.length];
-    const loc = locations[i % locations.length];
-
-    return {
-      id: `TCK-0${i + 6}`,
-      source: sources[i % sources.length],
-      content: problems[i % problems.length],
-      category: cat,
-      location: loc,
-      status: i % 5 === 0 ? "Done" : i % 3 === 0 ? "Process" : "Pending",
-      date: `2026-01-${25 - (i % 10)} 12:00`,
-      // Simulasi AI Duplicate Detection untuk beberapa data saja
-      similarTo:
-        i === 4 || i === 9
-          ? { id: "CLUSTER-010", topic: "Drainase Kota" }
-          : null,
-    };
-  }),
+  {
+    ticketId: "MST-2026-008",
+    title: "Penertiban Pengamen di Lampu Merah",
+    description:
+      "Keluhan masyarakat terkait pengamen yang memaksa dan mengganggu ketertiban umum di persimpangan lampu merah Papahan.",
+    location: "Lampu Merah Papahan, Kec. Tasikmadu",
+    coordinate: {
+      lat: -7.574,
+      lng: 110.9001,
+    },
+    priority: "Low",
+    assignedTo: "Satpol PP",
+    status: "Dispatched",
+    createdAt: "2026-02-08T15:00:00Z",
+    updatedAt: "2026-02-08T15:30:00Z",
+    reporterCount: 2,
+    evidenceBefore: null,
+    tags: ["Ketertiban", "Satpol PP", "Lalu Lintas"],
+  },
 ];

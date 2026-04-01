@@ -1,0 +1,560 @@
+export const notif = [
+  {
+    id: 101,
+    senderName: "Warga (Via WhatsApp)",
+    messageContent:
+      "Selamat pagi pak bupati dan wakil bupati, kami warga memohon jalan pundak jati ke barat arah perum dosen dari pertigaan pundak sampai perum rania 3 di kasih lampu penerangan jalan kan itu jalan kabupaten.... kl malam gelap banget dan rawan kejahatan, Terima kasih atas perhatiannya",
+    timestamp: "2026-02-11T07:30:00Z",
+    source: "WhatsApp",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Dikirim ke OPD",
+    ticketId: "MST-2026-005",
+    replyStatus: "Replied",
+    replyContent:
+      "Selamat pagi! Laporan Anda mengenai PJU di ruas Pundak Jati - Perum Rania 3 telah kami terima dan kami teruskan ke Dishub dengan nomor tiket MST-2026-005. Terima kasih.",
+    replyTimestamp: "2026-02-11T07:45:00Z",
+  },
+  {
+    id: 102,
+    senderName: "@info_karanganyar",
+    messageContent:
+      "Min, mau tanya, untuk pembuatan KIA syaratnya apa saja ya? Apakah bisa online?",
+    timestamp: "2026-02-11T09:15:00Z",
+    source: "Instagram",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+  },
+  {
+    id: 103,
+    senderName: "Promo Pinjol Cepat",
+    messageContent:
+      "BUTUH DANA CEPAT? TANPA JAMINAN, PROSES 5 MENIT CAIR! KLIK LINK DI BIO KAMI SEKARANG JUGA!",
+    timestamp: "2026-02-10T15:00:00Z",
+    source: "Facebook",
+    category: "SPAM",
+    isKpiTrackable: false,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "SPAM",
+      suggestedTitle: "Penawaran Pinjaman Online",
+      detectedLocation: null,
+      confidenceScore: 0.99,
+    },
+  },
+  {
+    id: 104,
+    senderName: "Siti Zulaikha",
+    messageContent:
+      "Lapor, sampah di depan gang saya sudah 3 hari tidak diangkut. Lokasi di Bejen, Karanganyar Kota. Baunya sudah mengganggu.",
+    timestamp: "2026-02-10T11:00:00Z",
+    source: "WhatsApp",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Sampah Tidak Diangkut di Bejen",
+      detectedLocation: "Bejen, Karanganyar Kota",
+      confidenceScore: 0.98,
+    },
+  },
+  {
+    id: 105,
+    senderName: "User Web #451",
+    messageContent:
+      "Website untuk cek status perizinan sering error, mohon diperbaiki. Selalu muncul '500 Internal Server Error'.",
+    timestamp: "2026-02-09T16:20:00Z",
+    source: "Website",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Selesai",
+    ticketId: "TCK-WEB-089",
+    replyStatus: "Replied",
+    replyContent:
+      "Terima kasih atas laporannya. Tim IT kami telah melakukan perbaikan pada server. Silakan dicoba kembali. Mohon maaf atas ketidaknyamanannya.",
+    replyTimestamp: "2026-02-10T10:00:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Error Website Perizinan",
+      detectedLocation: "Online",
+      confidenceScore: 0.97,
+    },
+  },
+  {
+    id: 106,
+    senderName: "Komunitas Gowes Sehat",
+    messageContent:
+      "Mohon info, apakah Car Free Day hari Minggu besok tetap diadakan? Mengingat ada acara di alun-alun.",
+    timestamp: "2026-02-08T14:00:00Z",
+    source: "Facebook",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent:
+      "Betul, CFD hari Minggu tetap berjalan seperti biasa di jalur yang sudah ditentukan. Terima kasih.",
+    replyTimestamp: "2026-02-08T15:30:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Konfirmasi Jadwal Car Free Day",
+      detectedLocation: "Alun-alun Karanganyar",
+      confidenceScore: 0.92,
+    },
+  },
+  // --- DATA TAMBAHAN (24 items) ---
+  {
+    id: 107,
+    senderName: "Warga (Via WhatsApp)",
+    messageContent:
+      "Pak, kalau mau urus IMB sekarang kemana ya? Apakah bisa online?",
+    timestamp: "2026-02-12T10:00:00Z",
+    source: "WhatsApp",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Prosedur Pengurusan IMB",
+      detectedLocation: null,
+      confidenceScore: 0.96,
+    },
+  },
+  {
+    id: 108,
+    senderName: "@explore_karanganyar",
+    messageContent:
+      "Min, area wisata Grojogan Sewu kok banyak pungli parkir ya? Mohon ditertibkan.",
+    timestamp: "2026-02-12T09:45:00Z",
+    source: "Instagram",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Dikirim ke OPD",
+    ticketId: "MST-2026-009",
+    replyStatus: "Replied",
+    replyContent:
+      "Terima kasih infonya, akan kami koordinasikan dengan Dinas Pariwisata dan Satpol PP. Laporan diteruskan dengan tiket MST-2026-009.",
+    replyTimestamp: "2026-02-12T09:55:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Pungli Parkir di Grojogan Sewu",
+      detectedLocation: "Grojogan Sewu, Tawangmangu",
+      confidenceScore: 0.98,
+    },
+  },
+  {
+    id: 109,
+    senderName: "Jasa Followers Murah",
+    messageContent:
+      "AUTO FOLLBACK, JUAL FOLLOWERS AKTIF BERGARANSI. DM UNTUK HARGA SPESIAL!",
+    timestamp: "2026-02-12T08:30:00Z",
+    source: "Facebook",
+    category: "SPAM",
+    isKpiTrackable: false,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "SPAM",
+      suggestedTitle: "Penawaran Jasa Followers",
+      detectedLocation: null,
+      confidenceScore: 0.99,
+    },
+  },
+  {
+    id: 110,
+    senderName: "User Web #789",
+    messageContent: "Jadwal Samsat keliling untuk bulan ini di mana saja ya?",
+    timestamp: "2026-02-12T08:00:00Z",
+    source: "Website",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent:
+      "Jadwal Samsat Keliling sudah kami update di halaman 'Pengumuman' website ini. Silakan dicek.",
+    replyTimestamp: "2026-02-12T08:10:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Jadwal Samsat Keliling",
+      detectedLocation: null,
+      confidenceScore: 0.99,
+    },
+  },
+  {
+    id: 111,
+    senderName: "Ibu Retno",
+    messageContent:
+      "Air PDAM di perumahan Griya Maju Lancar mati dari pagi, ada info perbaikan?",
+    timestamp: "2026-02-12T07:15:00Z",
+    source: "WhatsApp",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Pending", // Contoh data yang belum diproses AI
+    aiAnalysisResult: null,
+  },
+  {
+    id: 112,
+    senderName: "@agendasolo",
+    messageContent:
+      "Info dong min, penutupan jalan untuk acara Grebeg Sudiro di sekitar Pasar Gede ada ngga?",
+    timestamp: "2026-02-11T20:00:00Z",
+    source: "Instagram",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Info Penutupan Jalan Grebeg Sudiro",
+      detectedLocation: "Pasar Gede",
+      confidenceScore: 0.91,
+    },
+  },
+  {
+    id: 113,
+    senderName: "Bapak RT.03/RW.05 Jaten",
+    messageContent:
+      "Lapor, ada kabel PLN yang menjuntai rendah di gang kami, bahaya untuk truk yang lewat.",
+    timestamp: "2026-02-11T18:30:00Z",
+    source: "WhatsApp",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Dikirim ke OPD",
+    ticketId: "MST-2026-010",
+    replyStatus: "Replied",
+    replyContent:
+      "Siap pak RT, laporan kami terima dan teruskan ke PLN dengan nomor pengaduan MST-2026-010. Harap berhati-hati.",
+    replyTimestamp: "2026-02-11T18:35:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Kabel PLN Menjuntai di Jaten",
+      detectedLocation: "Jaten",
+      confidenceScore: 0.97,
+    },
+  },
+  {
+    id: 114,
+    senderName: "Pengguna Facebook",
+    messageContent:
+      "Saran pak, mungkin bisa diadakan lagi festival lampion seperti tahun lalu. Bagus untuk pariwisata.",
+    timestamp: "2026-02-11T16:00:00Z",
+    source: "Facebook",
+    category: "Saran",
+    isKpiTrackable: true,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent:
+      "Terima kasih atas sarannya, akan kami sampaikan kepada dinas terkait sebagai bahan pertimbangan.",
+    replyTimestamp: "2026-02-11T16:10:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Saran",
+      suggestedTitle: "Saran Festival Lampion",
+      detectedLocation: null,
+      confidenceScore: 0.94,
+    },
+  },
+  {
+    id: 115,
+    senderName: "User Web #112",
+    messageContent:
+      "Bagaimana cara mendaftar bantuan UMKM dari pemerintah daerah?",
+    timestamp: "2026-02-11T14:20:00Z",
+    source: "Website",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Cara Daftar Bantuan UMKM",
+      detectedLocation: null,
+      confidenceScore: 0.98,
+    },
+  },
+  {
+    id: 116,
+    senderName: "Pinjaman Dana Online",
+    messageContent:
+      "Cair 10jt dalam 5 menit! Tanpa BI Checking! Klik link ini!",
+    timestamp: "2026-02-11T13:00:00Z",
+    source: "WhatsApp",
+    category: "SPAM",
+    isKpiTrackable: false,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "SPAM",
+      suggestedTitle: "Penawaran Pinjaman Dana",
+      detectedLocation: null,
+      confidenceScore: 0.99,
+    },
+  },
+  {
+    id: 117,
+    senderName: "Rina Astuti",
+    messageContent:
+      "Mau lapor, banyak anak sekolah kebut-kebutan di jam pulang sekolah area Palur. Tidak pakai helm.",
+    timestamp: "2026-02-11T12:45:00Z",
+    source: "Facebook",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Kebut-kebutan Pelajar di Palur",
+      detectedLocation: "Palur",
+      confidenceScore: 0.96,
+    },
+  },
+  {
+    id: 118,
+    senderName: "@kulinerkaranganyar",
+    messageContent:
+      "Min, izin repost info event kuliner di Alun-alun ya. Terima kasih.",
+    timestamp: "2026-02-11T11:00:00Z",
+    source: "Instagram",
+    category: "Informasi",
+    isKpiTrackable: false,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent: "Silakan, Kak. Terima kasih sudah membantu menyebarkan info.",
+    replyTimestamp: "2026-02-11T11:05:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Informasi",
+      suggestedTitle: "Izin Repost Info Event",
+      detectedLocation: "Alun-alun",
+      confidenceScore: 0.9,
+    },
+  },
+  {
+    id: 119,
+    senderName: "User Web #999",
+    messageContent: "Apresiasi untuk tim gerak cepat perbaikan jalan di Jaten.",
+    timestamp: "2026-02-10T20:00:00Z",
+    source: "Website",
+    category: "Apresiasi",
+    isKpiTrackable: false,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent: "Terima kasih kembali atas apresiasinya.",
+    replyTimestamp: "2026-02-10T20:10:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Apresiasi",
+      suggestedTitle: "Apresiasi Perbaikan Jalan Jaten",
+      detectedLocation: "Jaten",
+      confidenceScore: 0.95,
+    },
+  },
+  {
+    id: 120,
+    senderName: "Warga (Via WhatsApp)",
+    messageContent:
+      "Tolong info kontak Dinas Kesehatan dong, mau tanya soal fogging.",
+    timestamp: "2026-02-10T19:15:00Z",
+    source: "WhatsApp",
+    category: "Pertanyaan",
+    isKpiTrackable: true,
+    status: "Selesai",
+    ticketId: null,
+    replyStatus: "Replied",
+    replyContent:
+      "Bisa menghubungi Call Center Dinkes di (0271) 495039. Terima kasih.",
+    replyTimestamp: "2026-02-10T19:20:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Pertanyaan",
+      suggestedTitle: "Info Kontak Dinas Kesehatan",
+      detectedLocation: null,
+      confidenceScore: 0.99,
+    },
+  },
+  ...Array.from({ length: 16 }).map((_, i) => {
+    const id = 121 + i;
+    const sources = ["WhatsApp", "Instagram", "Facebook", "Website"];
+    const categories = ["Keluhan", "Pertanyaan", "SPAM", "Saran", "Informasi"];
+    const statuses = ["Baru", "Dikirim ke OPD", "Selesai"];
+    const senders = {
+      WhatsApp: `Warga (${id})`,
+      Instagram: `@user_${id}`,
+      Facebook: `Pengguna FB ${id}`,
+      Website: `User Web #${id}`,
+    };
+    const messages = {
+      Keluhan: `Lapor, ada masalah ${id} di area kami.`,
+      Pertanyaan: `Min, mau tanya tentang ${id}?`,
+      SPAM: `PROMO TERBESAR ${id} HARI INI!`,
+      Saran: `Saran saya, sebaiknya ${id} diperbaiki.`,
+      Informasi: `Sekedar info, akan ada acara ${id}.`,
+    };
+
+    const source = sources[i % sources.length];
+    const category = categories[i % categories.length];
+    const status = statuses[i % statuses.length];
+    const replied = Math.random() > 0.4;
+    const processed = Math.random() > 0.1; // 90% chance to be processed
+
+    // --- FIX: Menggunakan Date.UTC untuk pembuatan tanggal yang lebih andal ---
+    const day = 10 - Math.floor(i / 4);
+    const hour = 20 - (i % 10);
+    const minute = 30 - i;
+    // Date.UTC(year, monthIndex (0-11), day, hour, minute, second)
+    const timestamp = new Date(Date.UTC(2026, 1, day, hour, minute, 0));
+
+    return {
+      id: id,
+      senderName: senders[source],
+      messageContent: messages[category],
+      timestamp: timestamp.toISOString(),
+      source: source,
+      category: category,
+      isKpiTrackable: category !== "SPAM" && category !== "Informasi",
+      status: status,
+      ticketId:
+        category === "Keluhan" && status !== "Baru" ? `MST-2026-${id}` : null,
+      replyStatus: replied ? "Replied" : "Not Replied",
+      replyContent: replied ? `Tanggapan untuk pesan #${id}.` : null,
+      replyTimestamp: replied
+        ? new Date(timestamp.getTime() + 10 * 60000).toISOString()
+        : null,
+      aiStatus: processed ? "Processed" : "Pending",
+      aiAnalysisResult: processed
+        ? {
+            category: category,
+            suggestedTitle: `${category} tentang ${id}`,
+            detectedLocation: null,
+            confidenceScore: parseFloat(
+              (Math.random() * (0.99 - 0.8) + 0.8).toFixed(2),
+            ),
+          }
+        : null,
+    };
+  }),
+  // --- DATA TAMBAHAN UNTUK STATUS "SEDANG DIKERJAKAN" ---
+  {
+    id: 137,
+    senderName: "Warga Tasikmadu",
+    messageContent:
+      "Jalan berlubang di Tasikmadu dekat pabrik gula sudah sangat parah, mohon segera ditambal.",
+    timestamp: "2026-02-13T08:00:00Z",
+    source: "WhatsApp",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Sedang dikerjakan",
+    ticketId: "MST-2026-007",
+    replyStatus: "Replied",
+    replyContent:
+      "Laporan jalan berlubang di Tasikmadu sudah kami teruskan ke PUPR dan sedang dalam proses penanganan. Terima kasih.",
+    replyTimestamp: "2026-02-13T08:15:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Jalan Berlubang Pabrik Gula Tasikmadu",
+      detectedLocation: "Tasikmadu",
+      confidenceScore: 0.98,
+    },
+  },
+  {
+    id: 138,
+    senderName: "User Web #303",
+    messageContent:
+      "Untuk keluhan air PDAM mati di Griya Maju Lancar, apakah sudah ada progres? Sudah setengah hari belum nyala.",
+    timestamp: "2026-02-12T14:00:00Z",
+    source: "Website",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Sedang dikerjakan",
+    ticketId: "MST-2026-011",
+    replyStatus: "Replied",
+    replyContent:
+      "Tim PDAM sedang berada di lokasi untuk perbaikan pipa utama yang bocor. Mohon bersabar, kami usahakan secepatnya selesai.",
+    replyTimestamp: "2026-02-12T14:05:00Z",
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Progres Perbaikan Air PDAM",
+      detectedLocation: "Griya Maju Lancar",
+      confidenceScore: 0.97,
+    },
+  },
+  {
+    id: 139,
+    senderName: "Pengguna Jalan (IG)",
+    messageContent:
+      "Min, jalan di deket PG Tasikmadu itu kok bolong-bolong ya, bahaya banget.",
+    timestamp: "2026-02-13T10:00:00Z",
+    source: "Instagram",
+    category: "Keluhan",
+    isKpiTrackable: true,
+    status: "Baru",
+    ticketId: null,
+    replyStatus: "Not Replied",
+    replyContent: null,
+    replyTimestamp: null,
+    aiStatus: "Processed",
+    aiAnalysisResult: {
+      category: "Keluhan",
+      suggestedTitle: "Jalan Berlubang Pabrik Gula Tasikmadu",
+      detectedLocation: "Tasikmadu",
+      confidenceScore: 0.95,
+    },
+  },
+];

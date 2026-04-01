@@ -6,6 +6,7 @@ import {
   CheckCircle,
   TrendingUp,
   TrendingDown,
+  Send,
 } from "lucide-react";
 
 // Mapping string icon ke komponen Lucide
@@ -14,6 +15,7 @@ const iconMap = {
   Clock: Clock,
   Activity: Activity,
   CheckCircle: CheckCircle,
+  Send: Send,
 };
 
 // Mapping warna background icon
@@ -22,6 +24,7 @@ const colorMap = {
   orange: "bg-orange-100 text-orange-600",
   purple: "bg-purple-100 text-purple-600",
   green: "bg-emerald-100 text-emerald-600",
+  indigo: "bg-indigo-100 text-indigo-600",
 };
 
 const StatsCard = ({ title, value, trend, trendUp, icon, color }) => {
